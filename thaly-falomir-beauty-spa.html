@@ -844,15 +844,31 @@
             <span class="form-error" id="err-fecha">Selecciona una fecha.</span>
           </div>
           <div class="form-group">
-            <label>Horario Preferido</label>
-            <div class="form-radio-group">
-              <button type="button" class="radio-btn selected" id="radio-manana" onclick="selectHorario('manana')">
-                <span class="ic">☀️</span> Mañana (9–12)
-              </button>
-              <button type="button" class="radio-btn" id="radio-tarde" onclick="selectHorario('tarde')">
-                <span class="ic">⛅</span> Tarde (12–7)
-              </button>
-            </div>
+            <label for="hora">Hora Preferida</label>
+            <select id="hora">
+              <option value="">— Selecciona una hora —</option>
+              <option value="9:00 AM">9:00 AM</option>
+              <option value="9:30 AM">9:30 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="12:30 PM">12:30 PM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="1:30 PM">1:30 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="2:30 PM">2:30 PM</option>
+              <option value="3:00 PM">3:00 PM</option>
+              <option value="3:30 PM">3:30 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+              <option value="4:30 PM">4:30 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+            </select>
+            <span class="form-error" id="err-hora">Selecciona una hora.</span>
           </div>
           <div class="form-group full">
             <label for="mensaje">Mensaje Adicional (Opcional)</label>
@@ -1063,13 +1079,8 @@
     document.getElementById("mobileMenu").classList.remove("open");
   }
 
-  /* ── Horario radio buttons ── */
-  let horarioSelected = "manana";
-  function selectHorario(val) {
-    horarioSelected = val;
-    document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("selected"));
-    document.getElementById("radio-" + val).classList.add("selected");
-  }
+  /* ── Horario select ── */
+  // (hora exacta manejada por <select id="hora">)
 
   /* ── Form validation & submit ── */
   document.getElementById("reservaForm").addEventListener("submit", function(e) {
@@ -1081,6 +1092,7 @@
       { id: "telefono", errId: "err-telefono",  check: v => v.trim().length >= 8 },
       { id: "servicio", errId: "err-servicio",  check: v => v !== "" },
       { id: "fecha",    errId: "err-fecha",     check: v => v !== "" },
+      { id: "hora",     errId: "err-hora",      check: v => v !== "" },
     ];
 
     fields.forEach(f => {
@@ -1097,13 +1109,12 @@
     });
 
     if (valid) {
-      const horarioTexto = horarioSelected === "manana" ? "Mañana (9:00 – 12:00)" : "Tarde (12:00 – 7:00 PM)";
       const payload = {
         nombre:   document.getElementById("nombre").value.trim(),
         telefono: document.getElementById("telefono").value.trim(),
         servicio: document.getElementById("servicio").value,
         fecha:    document.getElementById("fecha").value,
-        horario:  horarioTexto,
+        horario:  document.getElementById("hora").value,
         mensaje:  document.getElementById("mensaje").value.trim() || "Sin mensaje adicional"
       };
       fetch("https://hook.us2.make.com/kk2xkvltywrn10wqzrwhkai7hdvk1o3i", {
@@ -1116,7 +1127,7 @@
   });
 
   /* ── Inline validation ── */
-  ["nombre","telefono","servicio","fecha"].forEach(id => {
+  ["nombre","telefono","servicio","fecha","hora"].forEach(id => {
     const el = document.getElementById(id);
     el.addEventListener("input", () => {
       el.style.borderColor = "";
