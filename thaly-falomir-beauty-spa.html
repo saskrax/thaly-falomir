@@ -1096,7 +1096,23 @@
       }
     });
 
-    if (valid) openModal();
+    if (valid) {
+      const horarioTexto = horarioSelected === "manana" ? "Mañana (9:00 – 12:00)" : "Tarde (12:00 – 7:00 PM)";
+      const payload = {
+        nombre:   document.getElementById("nombre").value.trim(),
+        telefono: document.getElementById("telefono").value.trim(),
+        servicio: document.getElementById("servicio").value,
+        fecha:    document.getElementById("fecha").value,
+        horario:  horarioTexto,
+        mensaje:  document.getElementById("mensaje").value.trim() || "Sin mensaje adicional"
+      };
+      fetch("https://hook.us2.make.com/kk2xkvltywrn10wqzrwhkai7hdvk1o3i", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+      openModal();
+    }
   });
 
   /* ── Inline validation ── */
