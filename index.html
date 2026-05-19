@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thaly Falomir Beauty Spá — Los Mochis, Sinaloa</title>
+  <meta name="description" content="Especialistas en depilación láser, faciales, aparatología y tratamientos de bienestar en Los Mochis, Sinaloa. Reserva tu cita hoy.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    /* ─── VARIABLES ─────────────────────────────────────────── */
+    :root {
+      --primary:     #2C1810;
+      --primary-mid: #3D2419;
+      --gold:        #C9A97A;
+      --gold-light:  #E8D5B0;
+      --gold-glow:   rgba(201,169,122,0.15);
+      --rose:        #F2D0D0;
+      --rose-mid:    #E8BFBF;
+      --cream:       #FDF8F5;
+      --white:       #FFFFFF;
+      --text-dark:   #2C1810;
+      --text-mid:    #5C3D2E;
+      --text-muted:  rgba(44,24,16,0.60);
+      --card-bg:     rgba(201,169,122,0.07);
+      --card-border: rgba(201,169,122,0.20);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    img  { max-width: 100%; display: block; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* ─── TYPOGRAPHY ────────────────────────────────────────── */
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+    .eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── UTILITIES ─────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 110px 24px; }
+    .text-center{ text-align: center; }
+    .gold       { color: var(--gold); }
+
+    /* ─── BUTTONS ───────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--primary);
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 16px 38px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(201,169,122,0.45);
+      background: var(--gold-light);
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.50);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 34px;
+      border-radius: 50px;
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37,211,102,0.35); }
+
+    /* ─── NAVBAR ────────────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(253,248,245,0.97);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 2px 24px rgba(44,24,16,0.10);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--white);
+      transition: color 0.4s;
+    }
+    .navbar.scrolled .nav-logo .logo-name { color: var(--primary); }
+    .nav-logo .logo-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      display: block; margin-top: -2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.10em;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+      transition: color 0.3s;
+    }
+    .navbar.scrolled .nav-links a { color: var(--text-mid); }
+    .nav-links a:hover { color: var(--gold) !important; }
+    .nav-cta { margin-left: 16px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled .hamburger span { background: var(--primary); }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: var(--cream); flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: var(--primary);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 24px; right: 28px;
+      font-size: 28px; cursor: pointer; color: var(--primary);
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 45%, #5C2D1E 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .hero-shapes-back {
+      position: absolute; inset: 0; pointer-events: none; will-change: transform;
+    }
+    .hero-shapes-back .shape {
+      position: absolute; border-radius: 50%;
+      background: var(--gold-glow); filter: blur(80px);
+    }
+    .hero-shapes-back .s1 { width: 600px; height: 600px; top: -150px; left: -200px; animation: floatA 14s ease-in-out infinite; }
+    .hero-shapes-back .s2 { width: 400px; height: 400px; bottom: -100px; right: -100px; background: rgba(242,208,208,0.08); animation: floatB 18s ease-in-out infinite; }
+    .hero-shapes-back .s3 { width: 300px; height: 300px; top: 50%; left: 60%; background: rgba(201,169,122,0.08); animation: floatC 22s ease-in-out infinite; }
+    .hero-shapes-mid {
+      position: absolute; inset: 0; pointer-events: none; will-change: transform;
+    }
+    .hero-shapes-mid .petal {
+      position: absolute; border-radius: 50% 10% 50% 10%;
+      border: 1px solid rgba(201,169,122,0.20);
+    }
+    .hero-shapes-mid .p1 { width: 120px; height: 120px; top: 20%; left: 10%; animation: floatA 10s ease-in-out infinite; }
+    .hero-shapes-mid .p2 { width: 80px; height: 80px; top: 70%; right: 12%; animation: floatB 13s ease-in-out infinite reverse; }
+    .hero-shapes-mid .p3 { width: 50px; height: 50px; top: 30%; right: 20%; animation: floatC 9s ease-in-out infinite; }
+    .hero .container { position: relative; z-index: 2; will-change: transform; max-width: 800px; }
+    .hero h1 {
+      font-size: 76px; font-weight: 800; line-height: 1.10;
+      color: var(--white); margin: 18px 0 24px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero .subtitle {
+      font-size: 19px; line-height: 1.7; color: rgba(255,255,255,0.78);
+      max-width: 560px; margin: 0 auto 40px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .scroll-down {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.50); font-size: 24px;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    /* ─── KEYFRAMES ─────────────────────────────────────────── */
+    @keyframes floatA {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      50%      { transform: translate(22px,-32px) rotate(9deg); }
+    }
+    @keyframes floatB {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      50%      { transform: translate(-18px,28px) rotate(-7deg); }
+    }
+    @keyframes floatC {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      50%      { transform: translate(14px,20px) rotate(12deg); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(9px); }
+    }
+    @keyframes countUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ─── SERVICES ──────────────────────────────────────────── */
+    .services { background: var(--white); }
+    .services .section-header { margin-bottom: 64px; }
+    .services h2 { font-size: 52px; font-weight: 800; color: var(--primary); margin: 14px 0 18px; }
+    .services .section-sub { font-size: 17px; color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;
+    }
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 40px 32px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 48px rgba(201,169,122,0.18);
+    }
+    .card-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--rose); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 22px; font-size: 22px;
+    }
+    .feature-card h3 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .feature-card p  { font-size: 15px; line-height: 1.7; color: var(--text-muted); }
+
+    /* ─── ABOUT ─────────────────────────────────────────────── */
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--gold-light) 100%);
+      min-height: 480px; display: flex; align-items: center; justify-content: center;
+    }
+    .about-visual .av-inner { text-align: center; padding: 40px; }
+    .about-visual .big-initial {
+      font-family: 'Playfair Display', serif;
+      font-size: 120px; font-weight: 800; color: var(--primary); opacity: 0.12;
+      line-height: 1; user-select: none;
+    }
+    .about-visual .av-tag {
+      position: absolute; bottom: 28px; left: 28px;
+      background: var(--white); border-radius: 12px; padding: 14px 20px;
+      box-shadow: 0 8px 24px rgba(44,24,16,0.10);
+    }
+    .about-visual .av-tag strong { display: block; font-size: 22px; color: var(--primary); }
+    .about-visual .av-tag span  { font-size: 12px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+    .about-content h2 { font-size: 48px; font-weight: 800; color: var(--primary); margin: 14px 0 22px; line-height: 1.2; }
+    .about-content p  { font-size: 16px; line-height: 1.8; color: var(--text-muted); margin-bottom: 16px; }
+    .cofepris-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 12px 18px; margin-top: 8px; margin-bottom: 32px;
+    }
+    .cofepris-badge .ic { color: var(--gold); font-size: 16px; }
+    .cofepris-badge span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.08em; }
+    .stats-row { display: flex; gap: 40px; margin-top: 10px; }
+    .stat-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800; color: var(--primary); }
+    .stat-item span   { font-size: 13px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ─── WHY US ─────────────────────────────────────────────── */
+    .why-us { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%); }
+    .why-us h2 { font-size: 52px; font-weight: 800; color: var(--white); margin: 14px 0 16px; }
+    .why-us .section-sub { color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto 64px; font-size: 17px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .why-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,122,0.20);
+      border-radius: 20px; padding: 38px 28px; text-align: center;
+      transition: all 0.3s ease;
+    }
+    .why-card:hover { background: rgba(201,169,122,0.12); border-color: var(--gold); transform: translateY(-5px); }
+    .why-card .ic { font-size: 32px; color: var(--gold); margin-bottom: 18px; display:block; }
+    .why-card h4 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .why-card p  { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.60); }
+
+    /* ─── TESTIMONIOS ────────────────────────────────────────── */
+    .testimonios { background: var(--white); }
+    .testimonios h2 { font-size: 52px; font-weight: 800; color: var(--primary); margin: 14px 0 16px; }
+    .testimonios .section-sub { color: var(--text-muted); max-width: 520px; margin: 0 auto 64px; font-size: 17px; }
+    .test-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; }
+    .test-card {
+      background: var(--cream); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 36px;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .test-card:hover { box-shadow: 0 14px 40px rgba(44,24,16,0.08); transform: translateY(-4px); }
+    .stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+    .test-card blockquote { font-size: 16px; line-height: 1.75; color: var(--text-mid); font-style: italic; margin-bottom: 20px; }
+    .test-author { display: flex; align-items: center; gap: 14px; }
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--primary);
+    }
+    .test-author strong { display: block; font-size: 15px; color: var(--primary); }
+    .test-author span   { font-size: 12px; color: var(--text-muted); }
+
+    /* ─── GALERÍA ─────────────────────────────────────────────── */
+    .galeria { background: var(--cream); }
+    .galeria h2 { font-size: 52px; font-weight: 800; color: var(--primary); margin: 14px 0 16px; }
+    .galeria .section-sub { color: var(--text-muted); max-width: 520px; margin: 0 auto 64px; font-size: 17px; }
+    .galeria-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 48px; }
+    .galeria-item {
+      border-radius: 16px; overflow: hidden; position: relative;
+      background: var(--rose-mid);
+      aspect-ratio: 1;
+    }
+    .galeria-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 0.5s ease;
+    }
+    .galeria-item:hover img { transform: scale(1.06); }
+    .galeria-item .gi-overlay {
+      position: absolute; inset: 0;
+      background: rgba(44,24,16,0); display: flex; align-items: center;
+      justify-content: center; transition: background 0.3s ease;
+    }
+    .galeria-item:hover .gi-overlay { background: rgba(44,24,16,0.45); }
+    .gi-overlay svg { color: var(--white); opacity: 0; transition: opacity 0.3s ease; }
+    .gi-overlay .ic { font-size: 28px; color: var(--white); opacity: 0; transition: opacity 0.3s ease; }
+    .galeria-item:hover .gi-overlay svg { opacity: 1; }
+    .galeria-item:hover .gi-overlay .ic { opacity: 1; }
+    .gi-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: rgba(255,255,255,0.92); position: absolute; bottom: 18px; left: 20px; text-shadow: 0 2px 8px rgba(0,0,0,0.45); letter-spacing: 0.04em; }
+
+    /* ─── RESERVACIONES ──────────────────────────────────────── */
+    .reservaciones { background: var(--primary); }
+    .reservaciones h2 { font-size: 52px; font-weight: 800; color: var(--white); margin: 14px 0 16px; }
+    .reservaciones .section-sub { color: rgba(255,255,255,0.65); max-width: 540px; margin: 0 auto 56px; font-size: 17px; }
+    .form-container {
+      max-width: 720px; margin: 0 auto;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(201,169,122,0.25);
+      border-radius: 24px; padding: 52px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: 1/-1; }
+    .form-group label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(201,169,122,0.25);
+      border-radius: 12px; padding: 14px 18px; font-family: 'Lato', sans-serif;
+      font-size: 15px; color: var(--white); outline: none;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); background: rgba(255,255,255,0.10); }
+    .form-group select option { background: var(--primary-mid); color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-radio-group { display: flex; gap: 16px; margin-top: 4px; }
+    .radio-btn {
+      flex: 1; border: 1px solid rgba(201,169,122,0.25);
+      border-radius: 10px; padding: 12px 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: rgba(255,255,255,0.70);
+      transition: all 0.25s ease;
+      background: transparent; font-family: inherit; text-align: left;
+    }
+    .radio-btn.selected { border-color: var(--gold); background: rgba(201,169,122,0.10); color: var(--white); }
+    .radio-btn .ic { color: var(--gold); font-size: 16px; }
+    .form-error { font-size: 12px; color: #ff8080; margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+    .form-submit-row {
+      display: flex; gap: 16px; justify-content: center;
+      flex-wrap: wrap; margin-top: 36px;
+    }
+
+    /* ─── CONTACTO ───────────────────────────────────────────── */
+    .contacto { background: var(--cream); }
+    .contacto h2 { font-size: 52px; font-weight: 800; color: var(--primary); margin: 14px 0 56px; }
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+    .info-card {
+      background: var(--white); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 42px;
+    }
+    .info-item { display: flex; gap: 18px; margin-bottom: 32px; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--rose); display: flex; align-items: center;
+      justify-content: center; color: var(--primary); font-size: 18px; flex-shrink: 0;
+    }
+    .info-item h4 { font-size: 14px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+    .info-item p,
+    .info-item a { font-size: 16px; color: var(--text-dark); line-height: 1.6; }
+    .info-item a:hover { color: var(--gold); }
+    .social-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 50px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--card-border); color: var(--text-mid);
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); transform: translateY(-2px); }
+    .social-btn .ic { font-size: 15px; }
+    .map-wrap { border-radius: 20px; overflow: hidden; height: 380px; background: var(--rose); }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--primary);
+      padding: 60px 24px 32px; text-align: center;
+    }
+    .footer-logo-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; color: var(--white); }
+    .footer-logo-sub  { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+    .footer-links {
+      display: flex; gap: 32px; justify-content: center;
+      list-style: none; margin: 32px 0;
+    }
+    .footer-links a { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); transition: color 0.25s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-divider { width: 60px; height: 1px; background: rgba(201,169,122,0.30); margin: 0 auto 24px; }
+    .footer-tagline { font-size: 16px; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
+    .footer-copy    { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; }
+
+    /* ─── WHATSAPP FLOAT ─────────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 30px; right: 30px; z-index: 900;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      font-size: 26px; color: #fff;
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%      { box-shadow: 0 6px 40px rgba(37,211,102,0.70); }
+    }
+
+    /* ─── MODAL ──────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(44,24,16,0.60); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--cream); border-radius: 24px; padding: 56px 48px;
+      max-width: 460px; width: 90%; text-align: center;
+      transform: scale(0.9); transition: transform 0.3s ease;
+    }
+    .modal-overlay.open .modal-box { transform: scale(1); }
+    .modal-icon { font-size: 56px; margin-bottom: 20px; }
+    .modal-box h3 { font-size: 30px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .modal-box p  { font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
+
+    /* ─── FADE IN ────────────────────────────────────────────── */
+    .fade-in { opacity: 0; transform: translateY(32px); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1000px) {
+      .why-grid      { grid-template-columns: repeat(2,1fr); }
+      .about-grid    { grid-template-columns: 1fr; gap: 40px; }
+      .contacto-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .test-grid     { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .galeria-grid { grid-template-columns: repeat(2,1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .form-container { padding: 32px 24px; }
+      .stats-row { flex-direction: column; gap: 20px; }
+    }
+    @media (max-width: 680px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero h1   { font-size: 46px; }
+      h2         { font-size: 36px !important; }
+      .why-grid  { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr; }
+      .section   { padding: 72px 20px; }
+    }
+    @media (max-width: 580px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero h1   { font-size: 38px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .why-grid  { grid-template-columns: 1fr; }
+      .form-radio-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── WHATSAPP FLOAT ───────────────────────────────────────── -->
+<a href="https://wa.me/526681507631" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ─── MOBILE MENU ──────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose"><span class="ic">✕</span></span>
+  <a href="#servicios" onclick="closeMobile()">Servicios</a>
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#galeria" onclick="closeMobile()">Galería</a>
+  <a href="#reservar" onclick="closeMobile()">Reservar</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="#reservar" class="btn-primary" onclick="closeMobile()">Reservar Cita</a>
+</div>
+
+<!-- ─── NAVBAR ───────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <span class="logo-name">Thaly Falomir</span>
+      <span class="logo-sub">Beauty Spá</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#reservar" class="btn-primary nav-cta">Reservar Cita</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section class="hero" id="inicio">
+  <div class="hero-shapes-back">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+  <div class="hero-shapes-mid">
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+  </div>
+  <div class="container">
+    <p class="eyebrow">Beauty Spá · Los Mochis, Sinaloa</p>
+    <h1>Descubre tu<br><span>mejor versión</span></h1>
+    <p class="subtitle">Especialistas en belleza y bienestar con tecnología de clase mundial. Tu transformación comienza aquí.</p>
+    <div class="hero-btns">
+      <a href="#reservar" class="btn-primary">Reservar Cita</a>
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+  </div>
+  <div class="scroll-down"><span class="ic" style="line-height:1">↓</span></div>
+</section>
+
+<!-- ─── SERVICIOS ─────────────────────────────────────────────── -->
+<section class="services features section text-center" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Lo que ofrecemos</p>
+      <h2>Nuestros Servicios</h2>
+      <p class="section-sub">Tratamientos especializados diseñados para realzar tu belleza natural con las mejores técnicas y equipos.</p>
+    </div>
+    <div class="services-grid">
+      <div class="feature-card">
+        <div class="card-icon">✨</div>
+        <h3>Depilación Láser</h3>
+        <p>La mejor tecnología láser del mundo. Resultados permanentes, seguros y certificados por COFEPRIS.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🌿</div>
+        <h3>Faciales</h3>
+        <p>Tratamientos faciales personalizados para cada tipo de piel. Limpieza profunda, hidratación y rejuvenecimiento.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">⚡</div>
+        <h3>Aparatología</h3>
+        <p>Equipos de última generación para resultados visibles desde la primera sesión en rostro y cuerpo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">💉</div>
+        <h3>Micropuntura</h3>
+        <p>Técnica de rejuvenecimiento profundo que estimula la producción de colágeno para una piel más joven.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">💧</div>
+        <h3>Lipoenzimas</h3>
+        <p>Tratamiento corporal para reafirmación, reducción de medidas y definición del contorno corporal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">💇</div>
+        <h3>Servicios Capilares</h3>
+        <p>Cuida y transforma tu cabello con tratamientos especializados aplicados por expertas certificadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NOSOTROS ──────────────────────────────────────────────── -->
+<section class="about section" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-in">
+        <div class="av-inner">
+          <div class="big-initial">TF</div>
+        </div>
+        <div class="av-tag">
+          <strong>31K+</strong>
+          <span>Seguidoras en Instagram</span>
+        </div>
+      </div>
+      <div class="about-content fade-in">
+        <p class="eyebrow">Sobre nosotros</p>
+        <h2>Pasión por la belleza y el bienestar</h2>
+        <p>Thaly Falomir es una especialista certificada en estético-cosmetología con años de experiencia transformando la vida de sus clientas en Los Mochis, Sinaloa.</p>
+        <p>Nuestro compromiso es brindarte un servicio de clase mundial en un ambiente exclusivo, cálido y profesional, donde te sentirás cuidada en todo momento.</p>
+        <div class="cofepris-badge">
+          <span class="ic">🛡</span>
+          <span>Registro COFEPRIS · 2425012002A00027</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong class="counter" data-target="500">0</strong>
+            <span>Clientas Felices</span>
+          </div>
+          <div class="stat-item">
+            <strong class="counter" data-target="6">0</strong>
+            <span>Años de Experiencia</span>
+          </div>
+          <div class="stat-item">
+            <strong class="counter" data-target="6">0</strong>
+            <span>Tratamientos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ────────────────────────────────────────────────── -->
+<section class="why-us section text-center">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-light)">Nuestra promesa</p>
+    <h2>¿Por qué elegirnos?</h2>
+    <p class="section-sub">Más de 31,000 clientas confían en nosotras. Esto es lo que nos hace diferentes.</p>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <span class="ic">🏅</span>
+        <h4>Tecnología Certificada</h4>
+        <p>Contamos con registro oficial COFEPRIS y equipos de última generación.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="ic">✅</span>
+        <h4>Especialistas Certificadas</h4>
+        <p>Nuestro equipo está capacitado y certificado en las técnicas más avanzadas.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="ic">🌸</span>
+        <h4>Ambiente Exclusivo</h4>
+        <p>Un espacio diseñado para tu comodidad y relajación total desde el primer momento.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="ic">⭐</span>
+        <h4>Resultados Garantizados</h4>
+        <p>Miles de clientas satisfechas son la prueba de nuestro compromiso con la excelencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIOS ───────────────────────────────────────────── -->
+<section class="testimonios section text-center">
+  <div class="container">
+    <p class="eyebrow">Lo que dicen de nosotras</p>
+    <h2>Opiniones de Clientas</h2>
+    <p class="section-sub">La satisfacción de nuestras clientas es nuestra mayor recompensa.</p>
+    <div class="test-grid">
+      <div class="test-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"El mejor lugar para depilación láser en Los Mochis, resultados increíbles desde la primera sesión. Totalmente lo recomiendo."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">M</div>
+          <div>
+            <strong>Mariana G.</strong>
+            <span>Clienta frecuente</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Thaly es una profesional excepcional, el ambiente es muy relajante y los tratamientos faciales son maravillosos. ¡Me encanta!"</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">S</div>
+          <div>
+            <strong>Sofía R.</strong>
+            <span>Clienta frecuente</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Llevo 2 años siendo clienta y no cambiaría este spa por nada. Atención de primera clase y resultados visibles desde el inicio."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">D</div>
+          <div>
+            <strong>Daniela P.</strong>
+            <span>Clienta frecuente</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Los mejores tratamientos de la ciudad, personal muy amable y resultados reales. Un espacio donde de verdad te consienten."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">V</div>
+          <div>
+            <strong>Valeria M.</strong>
+            <span>Clienta frecuente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALERÍA ───────────────────────────────────────────────── -->
+<section class="galeria section text-center" id="galeria">
+  <div class="container">
+    <p class="eyebrow">Nuestro trabajo</p>
+    <h2>Galería</h2>
+    <p class="section-sub">Conoce nuestro espacio y algunos de nuestros tratamientos más populares.</p>
+    <div class="galeria-grid">
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Tratamiento facial" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Facial</div>
+      </div>
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=600&q=80" alt="Depilación láser" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Láser</div>
+      </div>
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Ambiente spa" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Spa</div>
+      </div>
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="Cuidado de piel" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Cuidado</div>
+      </div>
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Servicios capilares" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Cabello</div>
+      </div>
+      <div class="galeria-item fade-in">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80" alt="Bienestar integral" loading="lazy">
+        <div class="gi-overlay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        <div class="gi-text">Bienestar</div>
+      </div>
+    </div>
+    <a href="https://www.instagram.com/thalyfalomir.beautyspa/" target="_blank" class="btn-primary">
+      <span style="margin-right:8px;display:inline-flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>Síguenos @thalyfalomir.beautyspa
+    </a>
+  </div>
+</section>
+
+<!-- ─── RESERVACIONES ─────────────────────────────────────────── -->
+<section class="reservaciones closing-cta section text-center" id="reservar">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-light)">Agenda tu visita</p>
+    <h2>Reserva tu Cita</h2>
+    <p class="section-sub">Completa el formulario y nos pondremos en contacto contigo a la brevedad para confirmar tu cita.</p>
+    <div class="form-container">
+      <form id="reservaForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre Completo</label>
+            <input type="text" id="nombre" placeholder="Tu nombre completo">
+            <span class="form-error" id="err-nombre">Por favor ingresa tu nombre.</span>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" placeholder="+52 668 000 0000">
+            <span class="form-error" id="err-telefono">Ingresa un número válido.</span>
+          </div>
+          <div class="form-group full">
+            <label for="servicio">Servicio Deseado</label>
+            <select id="servicio">
+              <option value="">— Selecciona un servicio —</option>
+              <option>Depilación Láser</option>
+              <option>Faciales</option>
+              <option>Aparatología</option>
+              <option>Micropuntura</option>
+              <option>Lipoenzimas</option>
+              <option>Servicios Capilares</option>
+            </select>
+            <span class="form-error" id="err-servicio">Selecciona un servicio.</span>
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha Preferida</label>
+            <input type="date" id="fecha">
+            <span class="form-error" id="err-fecha">Selecciona una fecha.</span>
+          </div>
+          <div class="form-group">
+            <label>Horario Preferido</label>
+            <div class="form-radio-group">
+              <button type="button" class="radio-btn selected" id="radio-manana" onclick="selectHorario('manana')">
+                <span class="ic">☀️</span> Mañana (9–12)
+              </button>
+              <button type="button" class="radio-btn" id="radio-tarde" onclick="selectHorario('tarde')">
+                <span class="ic">⛅</span> Tarde (12–7)
+              </button>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="mensaje">Mensaje Adicional (Opcional)</label>
+            <textarea id="mensaje" placeholder="¿Tienes alguna pregunta o comentario adicional?"></textarea>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn-primary">
+            <span class="ic" style="margin-right:8px">📅</span>Solicitar Cita
+          </button>
+          <a href="https://wa.me/526681507631?text=Hola%20Thaly!%20Quiero%20reservar%20una%20cita%20en%20el%20Beauty%20Sp%C3%A1%20🌸"
+             target="_blank" class="btn-whatsapp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Reservar por WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACTO ──────────────────────────────────────────────── -->
+<section class="contacto section text-center" id="contacto">
+  <div class="container">
+    <p class="eyebrow">Encuéntranos</p>
+    <h2>Contacto y Ubicación</h2>
+    <div class="contacto-grid" style="text-align:left; margin-top:0">
+      <div class="info-card fade-in">
+        <div class="info-item">
+          <div class="info-icon"><span class="ic">📍</span></div>
+          <div>
+            <h4>Dirección</h4>
+            <p>Av. Independencia 917, Centro<br>81200 Los Mochis, Sinaloa</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><span class="ic">📞</span></div>
+          <div>
+            <h4>Teléfono / WhatsApp</h4>
+            <a href="tel:+526681507631">+52 668 150 7631</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><span class="ic">🕐</span></div>
+          <div>
+            <h4>Horario de Atención</h4>
+            <p>Lunes – Viernes: 9:00 AM – 7:00 PM<br>Sábado: 10:00 AM – 2:00 PM<br><span style="color:var(--text-muted);font-size:14px">Domingo: Cerrado</span></p>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/thalyfalomir.beautyspa/" target="_blank" class="social-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram
+          </a>
+          <a href="https://www.facebook.com/p/Thaly-Falomir-Esteto-Cosmetolog%C3%ADa-100084700202442/" target="_blank" class="social-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+          </a>
+          <a href="https://www.tiktok.com/discover/thaly-m-falomir" target="_blank" class="social-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/></svg> TikTok
+          </a>
+          <a href="https://wa.me/526681507631" target="_blank" class="social-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="map-wrap fade-in">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3617.4!2d-108.9880!3d25.7972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQ3JzUwLjAiTiAxMDjCsDU5JzE2LjgiVw!5e0!3m2!1ses!2smx!4v1620000000000!5m2!1ses!2smx"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Thaly Falomir Beauty Spá">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo-name">Thaly Falomir</div>
+  <div class="footer-logo-sub">Beauty Spá</div>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="footer-divider"></div>
+  <p class="footer-tagline">Tu belleza, nuestra pasión 🌸</p>
+  <p class="footer-copy">© 2025 Thaly Falomir Beauty Spá · Los Mochis, Sinaloa · Todos los derechos reservados</p>
+</footer>
+
+<!-- ─── MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon">🌸</div>
+    <h3>¡Cita Solicitada!</h3>
+    <p>Gracias por contactarnos. Nos comunicaremos contigo a la brevedad para confirmar tu cita. ¡Hasta pronto!</p>
+    <button class="btn-primary" onclick="closeModal()">Perfecto, gracias</button>
+  </div>
+</div>
+
+<!-- ─── JAVASCRIPT ────────────────────────────────────────────── -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── FOUC prevention: set initial states BEFORE timeline ── */
+  gsap.set([".eyebrow", ".hero h1", ".hero .subtitle", ".hero-btns", ".scroll-down"], {
+    opacity: 0, y: 30
+  });
+
+  /* ── Hero entrance timeline ── */
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.to(".hero .eyebrow",   { opacity: 1, y: 0, duration: 0.6 })
+    .to(".hero h1",         { opacity: 1, y: 0, duration: 0.8 }, "-=0.3")
+    .to(".hero .subtitle",  { opacity: 1, y: 0, duration: 0.6 }, "-=0.5")
+    .to(".hero-btns",       { opacity: 1, y: 0, duration: 0.5 }, "-=0.3")
+    .to(".scroll-down",     { opacity: 1, y: 0, duration: 0.4 }, "-=0.2");
+
+  /* ── Mouse parallax ── */
+  const heroEl = document.querySelector(".hero");
+  heroEl.addEventListener("mousemove", (e) => {
+    const x = (e.clientX / window.innerWidth  - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    gsap.to(".hero-shapes-back", { x: x * 45, y: y * 22, duration: 0.8 });
+    gsap.to(".hero-shapes-mid",  { x: x * 22, y: y * 11, duration: 0.8 });
+    gsap.to(".hero .container",  { x: x * 8,  y: y * 5,  duration: 0.8 });
+  });
+
+  /* ── Scroll-triggered feature cards ── */
+  gsap.set(".feature-card", { opacity: 0, y: 55, rotateX: 18 });
+  ScrollTrigger.batch(".feature-card", {
+    start: "top 82%",
+    onEnter: batch => gsap.to(batch, {
+      opacity: 1, y: 0, rotateX: 0,
+      duration: 0.8, stagger: 0.11, ease: "power2.out"
+    })
+  });
+
+  /* ── Fade-in sections ── */
+  gsap.utils.toArray(".fade-in").forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 0.9, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 82%" }
+      }
+    );
+  });
+
+  /* ── Why cards ── */
+  gsap.set(".why-card", { opacity: 0, y: 40 });
+  ScrollTrigger.batch(".why-card", {
+    start: "top 84%",
+    onEnter: batch => gsap.to(batch, {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.10, ease: "power2.out"
+    })
+  });
+
+  /* ── Testimonios ── */
+  gsap.set(".test-card", { opacity: 0, y: 36 });
+  ScrollTrigger.batch(".test-card", {
+    start: "top 84%",
+    onEnter: batch => gsap.to(batch, {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.10, ease: "power2.out"
+    })
+  });
+
+  /* ── Galeria items ── */
+  gsap.set(".galeria-item", { opacity: 0, scale: 0.92 });
+  ScrollTrigger.batch(".galeria-item", {
+    start: "top 86%",
+    onEnter: batch => gsap.to(batch, {
+      opacity: 1, scale: 1, duration: 0.65, stagger: 0.09, ease: "power2.out"
+    })
+  });
+
+  /* ── Animated counters ── */
+  const counters = document.querySelectorAll(".counter");
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = target >= 100 ? "+" : "";
+        let current = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current + suffix;
+        }, 28);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 60);
+  });
+
+  /* ── Mobile menu ── */
+  document.getElementById("hamburger").addEventListener("click", () => {
+    document.getElementById("mobileMenu").classList.add("open");
+  });
+  document.getElementById("mobileClose").addEventListener("click", closeMobile);
+  function closeMobile() {
+    document.getElementById("mobileMenu").classList.remove("open");
+  }
+
+  /* ── Horario radio buttons ── */
+  let horarioSelected = "manana";
+  function selectHorario(val) {
+    horarioSelected = val;
+    document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("selected"));
+    document.getElementById("radio-" + val).classList.add("selected");
+  }
+
+  /* ── Form validation & submit ── */
+  document.getElementById("reservaForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: "nombre",   errId: "err-nombre",   check: v => v.trim().length >= 2 },
+      { id: "telefono", errId: "err-telefono",  check: v => v.trim().length >= 8 },
+      { id: "servicio", errId: "err-servicio",  check: v => v !== "" },
+      { id: "fecha",    errId: "err-fecha",     check: v => v !== "" },
+    ];
+
+    fields.forEach(f => {
+      const el  = document.getElementById(f.id);
+      const err = document.getElementById(f.errId);
+      if (!f.check(el.value)) {
+        err.classList.add("show");
+        el.style.borderColor = "#ff8080";
+        valid = false;
+      } else {
+        err.classList.remove("show");
+        el.style.borderColor = "";
+      }
+    });
+
+    if (valid) openModal();
+  });
+
+  /* ── Inline validation ── */
+  ["nombre","telefono","servicio","fecha"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => {
+      el.style.borderColor = "";
+      document.getElementById("err-" + id).classList.remove("show");
+    });
+  });
+
+  /* ── Modal ── */
+  function openModal()  { document.getElementById("modal").classList.add("open"); }
+  function closeModal() { document.getElementById("modal").classList.remove("open"); }
+  document.getElementById("modal").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ── Set min date for date picker ── */
+  const dateInput = document.getElementById("fecha");
+  const today = new Date().toISOString().split("T")[0];
+  dateInput.setAttribute("min", today);
+</script>
+</body>
+</html>
